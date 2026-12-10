@@ -1,6 +1,9 @@
 import { NextResponse } from 'next/server';
 import { verifySmartyTapWebhook } from '@/lib/smartytap';
 
+// The body is {id, type, timestamp, data}; webhook-id is the same on every retry of one event.
+// DEMO ONLY: this Set forgets on restart and isn't shared between instances. Record handled
+// webhook ids in your database (unique index) before production.
 const seenEventIds = new Set<string>();
 
 export async function POST(req: Request) {
